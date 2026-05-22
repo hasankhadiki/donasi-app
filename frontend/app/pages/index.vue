@@ -8,10 +8,7 @@
     <div v-else-if="heroPending" class="aspect-[16/9] bg-slate-200 animate-pulse" />
 
     <!-- ===== QUICK DONATE ===== -->
-    <!-- ✅ PERBAIKAN: Sedikit shadow atas untuk memisahkan dari hero -->
-    <div class="shadow-sm">
-      <CampaignQuickDonateForm />
-    </div>
+    <CampaignQuickDonateForm />
 
     <!-- ===== URGENT STRIP ===== -->
     <CampaignUrgentStrip v-if="urgentCampaigns.length" :campaigns="urgentCampaigns" />
