@@ -14,6 +14,22 @@ Project ini dibuat untuk mendukung penggalangan dana, manajemen campaign, donasi
 
 ---
 
+# Screenshot
+
+## Mobile View
+![Mobile View](docs/mobile-view/home.png)
+![Mobile View](docs/mobile-view/campaign.png)
+![Mobile View](docs/mobile-view/account.png)
+
+## Admin Panel
+![Admin Panel](docs/admin-panel/dashboard.png)
+![Admin Panel](docs/admin-panel/campaigns.png)
+![Admin Panel](docs/admin-panel/donations.png)
+![Admin Panel](docs/admin-panel/categories.png)
+![Admin Panel](docs/admin-panel/setting.png)
+
+---
+
 # Features
 
 ## Frontend (Nuxt.js PWA)
