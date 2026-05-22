@@ -1,7 +1,7 @@
 # README.md
 
 ````md
-# Nama Project
+# Crowdfunding PWA with Nuxt.js and Laravel Filament
 
 Platform crowdfunding berbasis PWA (Progressive Web App) menggunakan:
 
@@ -74,7 +74,7 @@ project-root/
 
 ```bash
 git clone https://github.com/ulumsai/donasi-app.git
-cd crowdfunding
+cd donasi-app
 ```
 
 ---
