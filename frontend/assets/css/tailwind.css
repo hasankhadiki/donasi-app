@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .input {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm
+      placeholder:text-slate-400
+      focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+      disabled:bg-slate-100 disabled:cursor-not-allowed
+      transition-colors;
+  }
+
+  .btn-primary {
+    @apply w-full bg-primary-600 text-white py-3 rounded-xl font-semibold text-sm
+      hover:bg-primary-700 active:bg-primary-800
+      disabled:bg-slate-300 disabled:cursor-not-allowed
+      transition-colors;
+  }
+
+  .btn-secondary {
+    @apply w-full border border-primary-600 text-primary-600 py-3 rounded-xl font-semibold text-sm
+      hover:bg-primary-50 active:bg-primary-100
+      disabled:border-slate-300 disabled:text-slate-400 disabled:cursor-not-allowed
+      transition-colors;
+  }
+
+  .btn-ghost {
+    @apply w-full text-slate-600 py-3 rounded-xl font-semibold text-sm
+      hover:bg-slate-100 active:bg-slate-200
+      transition-colors;
+  }
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+}
+
+/* Page transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Toast slide animation */
+.toast-enter-active {
+  transition: all 0.3s ease-out;
+}
+.toast-leave-active {
+  transition: all 0.2s ease-in;
+}
+.toast-enter-from {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
+.toast-move {
+  transition: transform 0.3s ease;
+}

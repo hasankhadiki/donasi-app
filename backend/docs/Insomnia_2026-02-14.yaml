@@ -1,0 +1,593 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: DonasiApp
+meta:
+  id: wrk_0154260c8c064dc1befb54f82b84ff69
+  created: 1770883062075
+  modified: 1770883062075
+  description: ""
+collection:
+  - name: Auth
+    meta:
+      id: fld_ddb4196e30c940648ad9c580049f689e
+      created: 1770883092160
+      modified: 1770892074654
+      sortKey: -1770883092161
+      description: ""
+    children:
+      - url: "{{ _.url }}/auth/login"
+        name: Login
+        meta:
+          id: req_8c50a7591bf148ac852badb8292630b3
+          created: 1770883156824
+          modified: 1770883736602
+          isPrivate: false
+          description: ""
+          sortKey: -1770883200588
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"phone_number":"0895647242",
+            	"password":"12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/auth/register"
+        name: Register
+        meta:
+          id: req_adb9eb85323549a4bee60ddb4259e94c
+          created: 1770883612662
+          modified: 1770883738183
+          isPrivate: false
+          description: ""
+          sortKey: -1761458938705
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Ahmad",
+            	"phone_number":"0855647242",	
+            	"email":"ahmad123@gmail.com",
+            	"address":"jl bunga 1",
+            	"password":"12345678",
+            	"password_confirmation":"12345678"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/auth/refresh"
+        name: Refresh Token
+        meta:
+          id: req_e02449da9b8b42b99139114910ab7563
+          created: 1770891918172
+          modified: 1770892548315
+          isPrivate: false
+          description: ""
+          sortKey: -1766171069646.5
+        method: POST
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.refresh }}"
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    authentication:
+      type: bearer
+      disabled: false
+      token: "{{ _.token }}"
+    environment:
+      "": ""
+  - name: Campaign
+    meta:
+      id: fld_1c64ef6a070b48a3b0b6466d8f91cd51
+      created: 1770892566096
+      modified: 1770954672218
+      sortKey: -1770892566096
+      description: ""
+    children:
+      - url: "{{ _.url }}/campaigns"
+        name: Get all
+        meta:
+          id: req_915ad20ec6e24c39b620ce40e7cdd5f4
+          created: 1770892573453
+          modified: 1771034903759
+          isPrivate: false
+          description: ""
+          sortKey: -1770892573453
+        method: GET
+        parameters:
+          - name: search
+            value: sumatera
+          - name: sort
+            value: populer
+            description: (newest, popular, ending)
+          - name: page
+            value: "1"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/campaigns/bantu-sumatera"
+        name: Get by slug
+        meta:
+          id: req_11f3ba97618c49fdac95e5f507d857ed
+          created: 1770893370585
+          modified: 1771032951177
+          isPrivate: false
+          description: ""
+          sortKey: -1770887887020.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/campaigns/urgent"
+        name: Get urgent campaign
+        meta:
+          id: req_2d9e950a575f46169f103b3bd64943c0
+          created: 1770893416186
+          modified: 1771032947046
+          isPrivate: false
+          description: ""
+          sortKey: -1770890230236.75
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/campaigns/{{id}}/donations"
+        name: Get donation of campaign
+        meta:
+          id: req_8317064a82b9428d80d60c64cae1b62e
+          created: 1770954501142
+          modified: 1771035025084
+          isPrivate: false
+          description: ""
+          sortKey: -1770885543804.25
+        method: GET
+        parameters:
+          - name: page
+            value: "1"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/campaigns/{{id}}/reports"
+        name: Get reports of campaign
+        meta:
+          id: req_25eb635535bc4e0cba55e1ab32ec7b3d
+          created: 1770954777204
+          modified: 1771032821881
+          isPrivate: false
+          description: ""
+          sortKey: -1770884372196.125
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      id: "1"
+  - name: Donation
+    meta:
+      id: fld_cbd2355041da4f99bf2821d1faa71253
+      created: 1770954806698
+      modified: 1770976559652
+      sortKey: -1770887829128.5
+      description: ""
+    children:
+      - url: "{{ _.url }}/donations"
+        name: donasi
+        meta:
+          id: req_ff0d64a674fc469ea5c211bf3d985cb5
+          created: 1770954806700
+          modified: 1771035777515
+          isPrivate: false
+          description: option for payment_method is midtrans / manual
+          sortKey: -1770892573453
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"campaign_id":1,
+            	"amount":1200000,
+            	"payment_method":"midtrans",
+            	"is_anonymous":false,
+            	"cover_fee":true,
+            	"message":"semoga jadi orang baik"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/donations/2"
+        name: Get donasi by id
+        meta:
+          id: req_69e95b168921403a9261fbd20469695e
+          created: 1770954806701
+          modified: 1771035708189
+          isPrivate: false
+          description: ""
+          sortKey: -1770887887020.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/donations/my"
+        name: Get donasiku
+        meta:
+          id: req_925d7a0394f1406980741e00e087ef6a
+          created: 1770954806701
+          modified: 1771035563257
+          isPrivate: false
+          description: ""
+          sortKey: -1770890230236.75
+        method: GET
+        parameters:
+          - name: page
+            value: "1"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/donations/guest"
+        name: donasi non login
+        meta:
+          id: req_fb504ad3939244299fc344ffcb01ce9c
+          created: 1770997279452
+          modified: 1771035769798
+          isPrivate: false
+          description: option for payment_method is midtrans / manual
+          sortKey: -1770891401844.875
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"campaign_id":1,
+            	"amount":3000000,
+            	"payment_method":"midtrans",
+            	"is_anonymous":false,
+            	"cover_fee":true,
+            	"message":"",
+            	"donor_name":"Ahmad",
+            	"donor_phone":"0895635363"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/donations/2/upload-proof"
+        name: upload bukti transfer manual
+        meta:
+          id: req_fc310eba90b2462f97e434fb791804b3
+          created: 1771035742610
+          modified: 1771035823557
+          isPrivate: false
+          description: ""
+          sortKey: -1770886715412.375
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: bukti_transfer
+              value: ""
+              description: ""
+              disabled: false
+              fileName: /Users/saifululum/Desktop/Screenshot 2026-02-10 at 15.50.58.png
+              type: file
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      id: "1"
+  - name: Report
+    meta:
+      id: fld_d19a0ec3830848ff8eefea816938682d
+      created: 1771036904799
+      modified: 1771036904799
+      sortKey: -1771036904799
+      description: ""
+    children:
+      - url: "{{ _.url }}/reports"
+        name: get all
+        meta:
+          id: req_277f1cfcade34ac59fb165f670f5ae4c
+          created: 1771036908015
+          modified: 1771037034336
+          isPrivate: false
+          description: ""
+          sortKey: -1771036908015
+        method: GET
+        parameters:
+          - name: page
+            value: "1"
+            description: ""
+            disabled: false
+          - name: search
+            value: sumatera
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.url }}/reports/1"
+        name: get by id
+        meta:
+          id: req_4c25d43377514c7a9c4dc168965496de
+          created: 1771037049276
+          modified: 1771037055295
+          isPrivate: false
+          description: ""
+          sortKey: -1770964740734
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+          - name: Accept
+            value: application/json
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_a370eef698ac43812b6798a52e1dc870b71827a6
+    created: 1770883062081
+    modified: 1770976253325
+  cookies:
+    - id: 8d9b0158-86a5-4b4a-a768-2f5131eb76e6
+      key: XSRF-TOKEN
+      value: eyJpdiI6IjZkekFZbWNRazRmR0M0Qmlud2VPSnc9PSIsInZhbHVlIjoiUEtLZmFSa0JxSjdwTU1MaWZpUmhURzVzN0ZwT0puSUZsWlo3WkplekhMNGdVVFhIRFkzRm1tbnoyc2k0RytJaVF1b1dvSkRsSFZrd0hxVllXNDV4bHhmeXR3V1paVWxJTkJqZ2VKc2psckRtOWFzRnJwampScm1pRmhLa05QUFAiLCJtYWMiOiI4ODViNzEzYzIxMWQ5NGZhNDQwYmFhNjAyM2IxYjRiNGQ5MzY1YWIwZmIwNjliNGRhNmIyZmM1MmM2NzJmYThiIiwidGFnIjoiIn0%3D
+      domain: localhost
+      path: /
+      secure: false
+      httpOnly: false
+      hostOnly: true
+    - id: 430ee630-2670-4007-9dda-fa521b3930b3
+      key: donasi-app-session
+      value: eyJpdiI6IlhnTGU3dTl2aUNRREFnRWxSV2hYWVE9PSIsInZhbHVlIjoiZUZ1VUtvR2dDeWl4OWdpSUlGajNMV2h6aStCK1J5V0RMbzdHdUlJWXQraVRiSDZ4QXR5TFhCZW53Z0l6V1IzK09LK09QQWgxT0ZLRGJ1K2tFbHF5ejhoNy92bG04VTdNbm9wU0wzUVI4VEVYbWUvVHMrdFFmeEFBK2RQaWlFTTUiLCJtYWMiOiJlNzNhOTllNmM0MGE5NzVmNWRkMjdjMjYzNjRjZWUyMDVmOWMzY2E4YjZmNGRkZTJiY2M2ZDYzYzNmNDJmOGFjIiwidGFnIjoiIn0%3D
+      domain: localhost
+      path: /
+      secure: false
+      httpOnly: true
+      hostOnly: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_a370eef698ac43812b6798a52e1dc870b71827a6
+    created: 1770883062080
+    modified: 1771035588882
+    isPrivate: false
+  data:
+    url: http://localhost:8000/api
+    token: 20|2lfAgnQ6QVRcqExd9IKOgYNQwTc068o68QHyhOKifdba3691
+    refresh: 9|9R2P7T13QXYy28bgqQhdvROjuGt1f754oriiPYcv7b505c13

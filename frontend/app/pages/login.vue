@@ -1,0 +1,126 @@
+<template>
+  <div class="px-2 py-2">
+
+    <!-- ===== FORM CARD ===== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 space-y-4">
+
+      <form class="space-y-4" @submit.prevent="onSubmit">
+
+        <!-- WhatsApp -->
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">No. WhatsApp</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.562 4.14 1.54 5.877L.057 23.804a.5.5 0 0 0 .61.637l6.196-1.62A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.67-.516-5.19-1.413l-.37-.22-3.836 1.004 1.02-3.72-.242-.384A9.955 9.955 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+            </svg>
+            <input
+              v-model="values.phone_number"
+              type="tel"
+              placeholder="08xxxxxxxxxx"
+              class="w-full border rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none transition"
+              :class="errors.phone_number
+                ? 'border-red-400 focus:ring-2 focus:ring-red-100'
+                : 'border-slate-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-100'"
+              @blur="validateField('phone_number')"
+            />
+          </div>
+          <p v-if="errors.phone_number" class="text-red-500 text-xs">{{ errors.phone_number }}</p>
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Kata Sandi</label>
+            <NuxtLink to="/forgot-password" class="text-xs text-amber-600 font-semibold hover:text-amber-700 transition">
+              Lupa password?
+            </NuxtLink>
+          </div>
+          <div class="relative">
+            <input
+              v-model="values.password"
+              :type="showPassword ? 'text' : 'password'"
+              placeholder="Minimal 6 karakter"
+              class="w-full border rounded-xl px-3 pr-10 py-2.5 text-sm outline-none transition"
+              :class="errors.password
+                ? 'border-red-400 focus:ring-2 focus:ring-red-100'
+                : 'border-slate-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-100'"
+              @blur="validateField('password')"
+            />
+            <button
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
+              @click="showPassword = !showPassword"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path v-if="showPassword" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+          <p v-if="errors.password" class="text-red-500 text-xs">{{ errors.password }}</p>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-60 mt-1"
+          :disabled="isSubmitting"
+        >
+          <svg v-if="isSubmitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+          {{ isSubmitting ? 'Memproses...' : 'Masuk' }}
+        </button>
+
+      </form>
+    </div>
+
+    <!-- ===== REGISTER LINK ===== -->
+    <p class="text-center text-sm text-slate-500 mt-5">
+      Belum punya akun?
+      <NuxtLink to="/register" class="text-amber-600 font-bold hover:text-amber-700 transition">
+        Daftar sekarang
+      </NuxtLink>
+    </p>
+
+  </div>
+</template>
+
+<script setup lang="ts">
+import { z } from 'zod'
+import { useAuthStore } from '~/stores/auth'
+const settingsStore = useSettingsStore()
+
+definePageMeta({ layout: 'auth', middleware: ['guest'] })
+useHead({ title: `${settingsStore.data?.site_name || 'Yayasan Kita'} — Masuk` })
+
+const authStore = useAuthStore()
+const toast = useToast()
+const route = useRoute()
+
+const showPassword = ref(false)
+
+const schema = z.object({
+  phone_number: z.string().min(1, 'No WhatsApp wajib diisi'),
+  password: z.string().min(6, 'Kata sandi minimal 6 karakter'),
+})
+
+const { values, errors, isSubmitting, validateField, handleSubmit } = useForm({
+  schema,
+  initialValues: { phone_number: '', password: '' },
+})
+
+function onSubmit() {
+  handleSubmit(async (data) => {
+    await authStore.login(data.phone_number, data.password)
+    toast.success('Berhasil masuk')
+    const redirect = (route.query.redirect as string) || '/'
+    await navigateTo(redirect)
+  }).catch((err: any) => {
+    const msg = err?.response?._data?.message
+    if (msg) toast.error(msg)
+  })
+}
+</script>
